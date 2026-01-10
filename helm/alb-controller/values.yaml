@@ -1,0 +1,7 @@
+clusterName: ""
+region: ""
+serviceAccount:
+  create: false
+  name: aws-load-balancer-controller
+  annotations: {}
+replicaCount: 2

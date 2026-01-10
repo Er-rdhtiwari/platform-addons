@@ -1,0 +1,4 @@
+replicaCount: 2
+args:
+  - --kubelet-insecure-tls
+  - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname

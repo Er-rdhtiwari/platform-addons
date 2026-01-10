@@ -1,0 +1,13 @@
+provider: aws
+policy: upsert-only
+registry: txt
+txtOwnerId: ""
+interval: 1m
+sources:
+  - service
+  - ingress
+serviceAccount:
+  create: false
+  name: external-dns
+domainFilters: []
+zoneIdFilters: []
