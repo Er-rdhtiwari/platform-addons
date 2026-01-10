@@ -52,12 +52,13 @@ If your cluster OIDC provider is not pre-created, you must also allow `iam:Creat
 ## Run locally (step-by-step)
 1) Export variables:
 ```bash
-export CLUSTER_NAME="my-eks-cluster"
+export CLUSTER_NAME="platform-dev"
 export AWS_REGION="ap-south-1"
 export ROUTE53_HOSTED_ZONE_ID="Z001903711JO3EW5QTC55"
 export DOMAIN_FILTER="rdhcloudlab.com"
 export EXTERNAL_SECRETS_PREFIX="platform/*"  # optional
 ```
+Hint: confirm the cluster name with `aws eks list-clusters --region ap-south-1 --query "clusters[]" --output table`.
 
 2) Update kubeconfig and verify cluster access:
 ```bash
