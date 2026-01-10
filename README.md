@@ -16,6 +16,7 @@ Add-on install order:
 - `RUNBOOK-01-BOOTSTRAP.md` - Jenkins setup and first install
 - `RUNBOOK-02-OPERATIONS.md` - day-to-day operations
 - `RUNBOOK-03-CHANGE-MGMT.md` - change management and git workflow
+- `RUNBOOK-04-EKS-ACCESS.md` - EKS API access and DNS troubleshooting
 
 ## Chart versions (pinned)
 - AWS Load Balancer Controller chart: `1.7.1` (repo: `https://aws.github.io/eks-charts`)
