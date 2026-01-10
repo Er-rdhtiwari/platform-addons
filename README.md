@@ -119,9 +119,18 @@ helm upgrade --install external-secrets external-secrets/external-secrets \
 4) Use `ACTION=diff` for a dry-run preview, or `ACTION=uninstall` to remove releases.
 
 ## Validation commands (copy-paste)
+Cluster access + releases:
+```bash
+kubectl cluster-info
+kubectl get nodes -o wide
+helm list -n kube-system
+helm list -n platform
+```
+
 AWS Load Balancer Controller:
 ```bash
 kubectl -n kube-system rollout status deployment/aws-load-balancer-controller --timeout=5m
+kubectl -n kube-system get endpoints aws-load-balancer-webhook-service
 kubectl -n kube-system logs deployment/aws-load-balancer-controller --tail=50
 ```
 
@@ -129,19 +138,21 @@ metrics-server:
 ```bash
 kubectl -n kube-system rollout status deployment/metrics-server --timeout=5m
 kubectl top nodes
+kubectl top pods -n kube-system
 ```
 
 ExternalDNS:
 ```bash
 kubectl -n kube-system rollout status deployment/external-dns --timeout=5m
-kubectl -n kube-system logs deployment/external-dns --tail=50
-aws route53 list-resource-record-sets --hosted-zone-id "$ROUTE53_HOSTED_ZONE_ID" --max-items 10
+kubectl -n kube-system logs deployment/external-dns --tail=100
+aws route53 list-resource-record-sets --hosted-zone-id "$ROUTE53_HOSTED_ZONE_ID" --max-items 20
 ```
 
 External Secrets Operator:
 ```bash
 kubectl -n platform rollout status deployment/external-secrets --timeout=5m
 kubectl -n platform get externalsecret
+kubectl -n platform get secret
 ```
 
 ## Example manifests
@@ -189,9 +200,32 @@ Optional IRSA cleanup (local):
 ./scripts/iam_irsa_create.sh delete
 ```
 
+Optional AWS tag-based cleanup (post-uninstall):
+```bash
+aws resourcegroupstaggingapi get-resources \
+  --tag-filters Key=elbv2.k8s.aws/cluster,Values="$CLUSTER_NAME" \
+  --query 'ResourceTagMappingList[].ResourceARN' \
+  --output text
+```
+Use the returned ARNs to delete any leftover ELBv2/EC2 resources with service-specific delete commands.
+
 Notes:
 - External Secrets Operator CRDs remain after uninstall. Remove them only if you are sure:
 ```bash
 kubectl delete crd externalsecrets.external-secrets.io secretstores.external-secrets.io clustersecretstores.external-secrets.io
 ```
 - If your Secrets Manager secrets are encrypted with a customer-managed KMS key, add `kms:Decrypt` to the External Secrets IAM policy.
+
+## Local cleanup (optional)
+Helm repos added in this guide:
+```bash
+helm repo remove eks metrics-server external-dns external-secrets || true
+```
+
+Kubeconfig entries created by `aws eks update-kubeconfig`:
+```bash
+CLUSTER_ARN="$(aws eks describe-cluster --name "$CLUSTER_NAME" --region "$AWS_REGION" --query 'cluster.arn' --output text)"
+kubectl config delete-context "$CLUSTER_ARN" || true
+kubectl config delete-cluster "$CLUSTER_ARN" || true
+kubectl config delete-user "$CLUSTER_ARN" || true
+```
