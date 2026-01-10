@@ -43,7 +43,7 @@ metadata:
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
 spec:
   rules:
-    - host: echo.example.com
+    - host: echo.rdhcloudlab.com
       http:
         paths:
           - path: /

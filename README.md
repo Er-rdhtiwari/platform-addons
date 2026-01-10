@@ -53,7 +53,7 @@ If your cluster OIDC provider is not pre-created, you must also allow `iam:Creat
 ```bash
 export CLUSTER_NAME="my-eks-cluster"
 export AWS_REGION="ap-south-1"
-export ROUTE53_HOSTED_ZONE_ID="Z1234567890"
+export ROUTE53_HOSTED_ZONE_ID="Z001903711JO3EW5QTC55"
 export DOMAIN_FILTER="rdhcloudlab.com"
 export EXTERNAL_SECRETS_PREFIX="platform/*"  # optional
 ```

@@ -9,8 +9,8 @@ pipeline {
     string(name: 'CLUSTER_NAME', defaultValue: '', description: 'EKS cluster name')
     string(name: 'AWS_REGION', defaultValue: 'ap-south-1', description: 'AWS region')
     choice(name: 'ACTION', choices: ['apply', 'diff', 'uninstall'], description: 'Pipeline action')
-    string(name: 'ROUTE53_HOSTED_ZONE_ID', defaultValue: '', description: 'Route53 hosted zone ID for ExternalDNS')
-    string(name: 'DOMAIN_FILTER', defaultValue: '', description: 'Domain filter (e.g., rdhcloudlab.com)')
+    string(name: 'ROUTE53_HOSTED_ZONE_ID', defaultValue: 'Z001903711JO3EW5QTC55', description: 'Route53 hosted zone ID for ExternalDNS')
+    string(name: 'DOMAIN_FILTER', defaultValue: 'rdhcloudlab.com', description: 'Domain filter (e.g., rdhcloudlab.com)')
   }
 
   environment {
