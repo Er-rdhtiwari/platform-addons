@@ -82,7 +82,7 @@ Checkpoint (UI): All stages show green, and the console output shows `--dry-run 
 If you have shell access to the agent:
 ```bash
 export CLUSTER_NAME="my-eks-cluster"
-export AWS_REGION="us-east-1"
+export AWS_REGION="ap-south-1"
 ./scripts/kubeconfig_update.sh
 ./scripts/preflight_checks.sh
 ```
